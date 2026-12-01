@@ -138,6 +138,7 @@
 +.grok.x.com
 +.grokbot.com
 +.grokipedia.com
++.grokusercontent.com
 +.groq.com
 +.h2o.ai
 +.heygen.com
@@ -255,6 +256,7 @@
 +.sillylittleguy.org
 +.sora.com
 +.sourcegraph.com
++.spacexsi.com
 +.spicywriter.com
 +.sso.amazonaws.com
 +.stability.ai
