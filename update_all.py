@@ -23,6 +23,40 @@ AD_SOURCES = {
     "AWAvenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml"
 }
 
+# 酷开/创维电视专属精准广告、推送与日志域名（不误伤账号/影视源/应用商店）
+CUSTOM_AD_DOMAINS = {
+    "hoisin.coocaatv.com",
+    "log.skysrt.com",
+    "push.skysrt.com",
+    "push.tc.skysrt.com",
+    "push.tvos.skysrt.com",
+    "active.tc.skysrt.com",
+    "webapp.skysrt.com",
+    "ad.skysrt.com",
+    "ad.coocaa.com",
+    "api.upgrade.skysrt.com",
+    "update01.skyworth-cloud.com",
+    "ads.huan.tv",
+    "adlink-api.huan.tv",
+}
+
+# 去广告白名单保护：剔除高危误杀根域（酷开/百度静态资源）及 AI 特性开关/风控关键域
+AD_WHITELIST = {
+    "coocaatv.com",
+    "baidustatic.com",
+    "featuregates.org",
+    "statsigapi.net",
+    "api.statsig.com",
+    "sentry.io",
+    "segment.io",
+    "cloudflareinsights.com",
+    "static.cloudflareinsights.com",
+    "browser-intake-datadoghq.com",
+    "cdn.usefathom.com",
+    "copilot-telemetry.githubusercontent.com",
+    "openai.qualtrics.com",
+}
+
 # AI 分流源
 V2FLY_BASE_URL = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
 VPSDANCE_URL = "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml"
@@ -43,23 +77,95 @@ AI_METACUBEX_LISTS = {
     "MetaCubeX_Anthropic": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list"
 }
 
+# 自定义 AI 补充域（后缀通配 +.）：收口 config.yaml 手写域 + 补齐遗漏 AI 域
+CUSTOM_AI_SUFFIX_DOMAINS = {
+    # Antigravity / Google AI 补齐与后缀升级
+    "cloudaicompanion.googleapis.com",
+    "alkalimakersuite-pa.clients6.google.com",
+    "ai.google",
+    "idx.google.com",
+    "firebase.studio",
+    "mariner.google",
+    # Meta（按需保留整域锁美国）
+    "meta.com",
+    # AWS / Bedrock 控制台与相关（不含过宽的 amazonaws.com，避免误伤亚服游戏）
+    "aws",
+    "aws.amazon.com",
+    "amazonwebservices.com",
+    "aws.a2z.com",
+    "uuapi.io",
+    # 其他海外 AI 补齐
+    "klingai.com",
+    "hailuoai.video",
+}
+
+# 自定义 AI 精确域（无通配）：谷歌账号认证/付款/地区条款（防跨区跳 IP）
+CUSTOM_AI_EXACT_DOMAINS = {
+    "accounts.google.com",
+    "oauth2.googleapis.com",
+    "myaccount.google.com",
+    "policies.google.com",
+    "pay.google.com",
+    "payments.google.com",
+    "one.google.com",
+    "play.google.com",
+    "autopush-cloudcode-pa.googleapis.com",
+}
+
+# AI 剔除脏域名：避免把国内必应/Office、字节静态 CDN、GCP 存储、CF API 等非 AI 流量劫去美国
+AI_BLACKLIST = {
+    "www.bing.com",
+    "r.bing.com",
+    "api.msn.com",
+    "assets.msn.com",
+    "odc.officeapps.live.com",
+    "location.microsoft.com",
+    "self.events.data.microsoft.com",
+    "storage.googleapis.com",
+    "api.cloudflare.com",
+    "lf3-static.bytednsdoc.com",
+    "starling.zijieapi.com",
+    "byteoversea.com",
+    "envato.com",
+    "envato-static.com",
+    "envatousercontent.com",
+    "themeforest.net",
+    "spacexsi.com",
+    "sillylittleguy.org",
+}
+
+MIN_ADS_COUNT = 50000
+MIN_AI_COUNT = 150
+
+
+def to_jsdelivr_url(raw_url):
+    """将 raw.githubusercontent.com 转换为 testingcf.jsdelivr.net 镜像地址"""
+    m = re.match(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.*)$", raw_url)
+    if not m:
+        return None
+    owner, repo, branch, path = m.groups()
+    return f"https://testingcf.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}"
+
+
 def fetch(url, retries=3):
     urls_to_try = [url]
     if "raw.githubusercontent.com" in url:
-        urls_to_try.append(url.replace("raw.githubusercontent.com", "raw.gitmirror.com"))
-        urls_to_try.append(f"https://ghproxy.net/{url}")
+        mirror = to_jsdelivr_url(url)
+        if mirror:
+            urls_to_try.append(mirror)
 
     for target_url in urls_to_try:
         for attempt in range(retries):
             try:
                 req = urllib.request.Request(target_url, headers={'User-Agent': 'Mozilla/5.0'})
-                with urllib.request.urlopen(req, timeout=12) as resp:
+                with urllib.request.urlopen(req, timeout=15) as resp:
                     return resp.read().decode('utf-8', errors='ignore')
             except Exception:
                 time.sleep(1)
 
     print(f"[-] 拉取失败: {url}")
     return ""
+
 
 def is_ip(addr):
     try:
@@ -68,35 +174,50 @@ def is_ip(addr):
     except ValueError:
         return False
 
+
 def clean_ad_domain(d):
     d = d.split('#')[0].split('!')[0].split('@')[0].strip().lower()
     d = d.replace("'", "").replace('"', "").rstrip('.')
-    if d.startswith('*.'):
-        d = d[2:]
-    elif d.startswith('.'):
-        d = d[1:]
+    for prefix in ('+.', '*.', '.'):
+        if d.startswith(prefix):
+            d = d[len(prefix):]
     if not d or ' ' in d or ':' in d or '/' in d:
         return None
     # 过滤掉非法的 label 通配符，如 a*.com，避免 Mihomo 编译报错
     for part in d.split('.'):
-        if '*' in part and part != '*':
+        if not part or ('*' in part and part != '*'):
             return None
     if '.' not in d or is_ip(d) or d.startswith('*'):
         return None
     return d
 
+
+def is_domain_or_sub(domain, rule_set):
+    parts = domain.split('.')
+    return any('.'.join(parts[i:]) in rule_set for i in range(len(parts)))
+
+
 # ==================== 2. 生成去广告规则 (ads.txt) ====================
 def build_ads():
-    print("\n[+] 开始处理去广告规则 (GOODBYEADS + anti-AD + AWAvenue)...")
+    print("\n[+] 开始处理去广告规则 (GOODBYEADS + anti-AD + AWAvenue + 酷开专属)...")
     domains = set()
+    abp_exceptions = set()
 
     # 1. GOODBYEADS (ABP 格式)
     print(" -> 抓取 GOODBYEADS...")
     c1 = fetch(AD_SOURCES["GOODBYEADS"])
     pat = re.compile(r"^\|\|([a-zA-Z0-9_\-\.\*]+)\^")
+    pat_exc = re.compile(r"^@@\|\|([a-zA-Z0-9_\-\.\*]+)\^")
     for line in c1.splitlines():
         line = line.strip()
-        if not line or line.startswith(('!', '[', '#', '@@')):
+        if not line or line.startswith(('!', '[', '#')):
+            continue
+        if line.startswith('@@'):
+            me = pat_exc.match(line)
+            if me:
+                cd = clean_ad_domain(me.group(1))
+                if cd:
+                    abp_exceptions.add(cd)
             continue
         m = pat.match(line)
         if m:
@@ -125,44 +246,84 @@ def build_ads():
             if cd:
                 domains.add(cd)
 
-    sorted_domains = sorted(list(domains))
-    with open("ads.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(sorted_domains) + "\n")
-    print(f"[OK] 去广告规则提取完成: {len(sorted_domains)} 条 -> ads.txt")
+    # 4. 注入酷开/创维电视专属精准广告域
+    domains.update(CUSTOM_AD_DOMAINS)
+
+    # 5. 剔除白名单与 ABP 例外域（同时确保白名单域的父域不在拦截集合中）
+    whitelist = AD_WHITELIST | abp_exceptions
+    whitelist_parents = set()
+    for w in whitelist:
+        parts = w.split('.')
+        for i in range(len(parts) - 1):
+            whitelist_parents.add('.'.join(parts[i:]))
+    domains -= whitelist
+    domains -= whitelist_parents
+
+    # 6. 上下级父子去重，并统一加上 +. 实现 Mihomo 子域名通配
+    sorted_d = sorted(domains, key=lambda x: len(x.split('.')))
+    optimized = set()
+    for d in sorted_d:
+        parts = d.split('.')
+        if not any('.'.join(parts[i:]) in optimized for i in range(1, len(parts))):
+            optimized.add(d)
+
+    if len(optimized) < MIN_ADS_COUNT:
+        raise RuntimeError(f"去广告规则条目异常过少 ({len(optimized)} < {MIN_ADS_COUNT})，已中止写入防止覆盖旧规则！")
+
+    final_rules = sorted(f"+.{d}" for d in optimized)
+    with open("ads.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(final_rules) + "\n")
+    print(f"[OK] 去广告规则提取并去重完成: {len(final_rules)} 条 (全部带 +. 通配) -> ads.txt")
+
 
 # ==================== 3. 生成 AI 分流规则 (ai.txt) ====================
 ai_domains = set()
 ai_exact_domains = set()
 
+
 def add_ai_domain(d, exact=False):
     d = d.split('#')[0].split('@')[0].strip().lower()
     d = d.replace("'", "").replace('"', "").rstrip('.')
-    if d.startswith('+.'):
-        d = d[2:]
-    if not d or ' ' in d or ':' in d or '/' in d:
+    for prefix in ('+.', '*.', '.'):
+        if d.startswith(prefix):
+            d = d[len(prefix):]
+            exact = False
+    if not d or ' ' in d or ':' in d or '/' in d or is_ip(d):
+        return
+    if '.' not in d and d not in CUSTOM_AI_SUFFIX_DOMAINS:
         return
     if exact:
         ai_exact_domains.add(d)
     else:
         ai_domains.add(d)
 
+
 def parse_v2fly(name, visited=None):
-    if visited is None: visited = set()
-    if name in visited: return
+    if visited is None:
+        visited = set()
+    if name in visited:
+        return
     visited.add(name)
     content = fetch(V2FLY_BASE_URL + name)
     for line in content.splitlines():
         line = line.split('#')[0].strip()
-        if not line: continue
+        if not line:
+            continue
         if line.startswith('include:'):
-            parse_v2fly(line.split(':')[1].split('@')[0].strip(), visited)
+            parse_v2fly(line.split(':', 1)[1].split('@')[0].strip(), visited)
         elif line.startswith('full:'):
-            add_ai_domain(line.split(':')[1], exact=True)
+            add_ai_domain(line.split(':', 1)[1], exact=True)
+        elif line.startswith('domain:'):
+            add_ai_domain(line.split(':', 1)[1], exact=False)
         elif ':' not in line:
-            add_ai_domain(line)
+            add_ai_domain(line, exact=False)
+
 
 def build_ai():
-    print("\n[+] 开始处理 AI 分流规则 (v2fly + Clash Lists + MetaCubeX + VPSDance)...")
+    ai_domains.clear()
+    ai_exact_domains.clear()
+    print("\n[+] 开始处理 AI 分流规则 (v2fly + Clash Lists + MetaCubeX + VPSDance + 自定义补齐)...")
+
     # 1. v2fly 递归
     print(" -> 抓取 v2fly category-ai-!cn...")
     parse_v2fly('category-ai-!cn')
@@ -173,12 +334,13 @@ def build_ai():
         content = fetch(url)
         for line in content.splitlines():
             line = line.split('#')[0].strip()
-            if not line: continue
+            if not line:
+                continue
             parts = line.split(',')
             if len(parts) >= 2:
                 t, val = parts[0].strip().upper(), parts[1].strip()
                 if t == 'DOMAIN-SUFFIX':
-                    add_ai_domain(val)
+                    add_ai_domain(val, exact=False)
                 elif t == 'DOMAIN':
                     add_ai_domain(val, exact=True)
 
@@ -188,9 +350,10 @@ def build_ai():
         content = fetch(url)
         for line in content.splitlines():
             line = line.split('#')[0].strip()
-            if not line: continue
-            if line.startswith('+.'):
-                add_ai_domain(line[2:], exact=False)
+            if not line:
+                continue
+            if line.startswith(('+.', '*.', '.')):
+                add_ai_domain(line, exact=False)
             else:
                 add_ai_domain(line, exact=True)
 
@@ -204,12 +367,22 @@ def build_ai():
             if len(parts) >= 2:
                 t, val = parts[0].strip().upper(), parts[1].strip()
                 if t == 'DOMAIN-SUFFIX':
-                    add_ai_domain(val)
+                    add_ai_domain(val, exact=False)
                 elif t == 'DOMAIN':
                     add_ai_domain(val, exact=True)
 
-    # 上下级智能包含去重
-    sorted_d = sorted(list(ai_domains), key=lambda x: len(x.split('.')))
+    # 5. 注入自定义 AI / 谷歌账号 / Meta / AWS 补充域
+    for d in CUSTOM_AI_SUFFIX_DOMAINS:
+        ai_domains.add(d)
+    for d in CUSTOM_AI_EXACT_DOMAINS:
+        ai_exact_domains.add(d)
+
+    # 6. 剔除越界脏域名
+    cleaned_suffix = {d for d in ai_domains if not is_domain_or_sub(d, AI_BLACKLIST)}
+    cleaned_exact = {d for d in ai_exact_domains if not is_domain_or_sub(d, AI_BLACKLIST)}
+
+    # 7. 上下级智能包含去重
+    sorted_d = sorted(cleaned_suffix, key=lambda x: len(x.split('.')))
     optimized = set()
     for d in sorted_d:
         parts = d.split('.')
@@ -218,14 +391,18 @@ def build_ai():
             optimized.add(d)
 
     final_rules = {f"+.{d}" for d in optimized}
-    for d in ai_exact_domains:
+    for d in cleaned_exact:
         parts = d.split('.')
         if not any('.'.join(parts[i:]) in optimized for i in range(len(parts))):
             final_rules.add(d)
 
-    with open("ai.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(sorted(list(final_rules))) + "\n")
-    print(f"[OK] AI 规则合并去重完成: {len(final_rules)} 条 -> ai.txt")
+    if len(final_rules) < MIN_AI_COUNT:
+        raise RuntimeError(f"AI 规则条目异常过少 ({len(final_rules)} < {MIN_AI_COUNT})，已中止写入防止覆盖旧规则！")
+
+    with open("ai.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(sorted(final_rules)) + "\n")
+    print(f"[OK] AI 规则合并清洗完成: {len(final_rules)} 条 -> ai.txt")
+
 
 # ==================== 4. 调用 Mihomo 编译为 .mrs ====================
 def compile_mrs(txt_file, mrs_file):
@@ -234,40 +411,50 @@ def compile_mrs(txt_file, mrs_file):
         mihomo_bin = "mihomo"
 
     cmd = [mihomo_bin, "convert-ruleset", "domain", "text", txt_file, mrs_file]
-    try:
-        subprocess.run(cmd, check=True)
-        size_kb = os.path.getsize(mrs_file) / 1024
-        print(f"[OK] 成功编译 {mrs_file} ({size_kb:.2f} KB)")
-    except Exception as e:
-        print(f"[-] 编译 {mrs_file} 失败: 请确保目录下存在 mihomo.exe。详情: {e}")
+    subprocess.run(cmd, check=True)
+    size_kb = os.path.getsize(mrs_file) / 1024
+    print(f"[OK] 成功编译 {mrs_file} ({size_kb:.2f} KB)")
+
 
 # ==================== 5. 自动提交并推送到 Git ====================
 def auto_push():
     cwd = os.path.dirname(os.path.abspath(__file__))
-    print("\n[+] 正在检查变动并推送到 Git 远程仓库...")
-    try:
-        res = subprocess.run(["git", "status"], cwd=cwd, capture_output=True, text=True)
-        if res.returncode != 0:
-            print("[-] 当前目录尚未关联 Git 仓库，跳过推送。")
-            return
+    print("\n[+] 正在检查变动并同步推送到 Git 远程仓库...")
+    res = subprocess.run(["git", "status"], cwd=cwd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError("当前目录尚未关联 Git 仓库。")
 
-        subprocess.run(["git", "add", "ads.mrs", "ads.txt", "ai.mrs", "ai.txt", "README.md", "update_all.py"], cwd=cwd, check=True)
-        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd)
-        if diff.returncode == 0:
-            print("[OK] 规则文件没有变动，无需重复推送。")
-            return
-
+    subprocess.run(["git", "add", "ads.mrs", "ads.txt", "ai.mrs", "ai.txt", "README.md", "update_all.py"], cwd=cwd, check=True)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd)
+    if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", "chore: auto update rules"], cwd=cwd, check=True)
-        subprocess.run(["git", "push"], cwd=cwd, check=True)
-        print("[OK] 成功推送到 Git 远程仓库！")
-    except Exception as e:
-        print(f"[-] Git 自动推送失败: {e}")
+    else:
+        print("[INFO] 本次规则文件无新变动，继续检查是否有未推送的历史提交...")
+
+    # 先拉取远端最新提交并变基，避免网页端改 README 等造成 non-fast-forward 拒推
+    subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=cwd, check=True)
+
+    ahead = subprocess.run(
+        ["git", "rev-list", "--count", "origin/main..HEAD"],
+        cwd=cwd, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if int(ahead) == 0:
+        print("[OK] 本地与远程仓库已完全同步，无需推送。")
+        return
+
+    subprocess.run(["git", "push", "origin", "main"], cwd=cwd, check=True)
+    print(f"[OK] 成功推送 {ahead} 个提交到 Git 远程仓库！")
+
 
 if __name__ == "__main__":
-    build_ads()
-    build_ai()
-    print("\n[+] 正在编译为二进制 MRS 规则集...")
-    compile_mrs("ads.txt", "ads.mrs")
-    compile_mrs("ai.txt", "ai.mrs")
-    auto_push()
-    print("\n 全部处理完毕！")
+    try:
+        build_ads()
+        build_ai()
+        print("\n[+] 正在编译为二进制 MRS 规则集...")
+        compile_mrs("ads.txt", "ads.mrs")
+        compile_mrs("ai.txt", "ai.mrs")
+        auto_push()
+        print("\n全部处理完毕！")
+    except Exception as e:
+        print(f"\n[ERROR] 执行失败: {e}", file=sys.stderr)
+        sys.exit(1)
