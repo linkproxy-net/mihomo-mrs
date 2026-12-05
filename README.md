@@ -1,6 +1,6 @@
 # Mihomo Ruleset (MRS)
 
-用于在 **Mihomo (Clash.Meta)** 中维护二进制规则集 (`.mrs`) 与明文规则列表 (`.txt`)，用于构建广告拦截、AI 代理路由等自定义分流规则。
+用于在 **Mihomo (Clash.Meta)** 与 **Shadowrocket / Surge** 中统一维护二进制规则集 (`.mrs`)、明文规则列表 (`.txt`) 及 iOS 分流列表 (`.list`)，供路由器与移动端共享同一套每日自动构建的广告拦截与 AI 专用规则。
 
 ---
 

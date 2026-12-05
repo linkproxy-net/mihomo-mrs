@@ -2,3 +2,4 @@ mihomo.exe
 __pycache__/
 *.pyc
 update.log
+*.tmp
