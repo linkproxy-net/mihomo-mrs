@@ -9,11 +9,40 @@ import urllib.request
 import subprocess
 import ipaddress
 import time
+from datetime import datetime
 
 # 确保脚本工作目录始终为当前脚本所在文件夹
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR:
     os.chdir(BASE_DIR)
+
+LOG_FILE = os.path.join(BASE_DIR, "update.log")
+
+
+class TeeLogger:
+    """同时输出到控制台和本地 update.log，便于排查凌晨定时任务日志"""
+    def __init__(self, stream, log_fp):
+        self.stream = stream
+        self.log_fp = log_fp
+
+    def write(self, data):
+        if self.stream:
+            try:
+                self.stream.write(data)
+            except Exception:
+                pass
+        if self.log_fp:
+            self.log_fp.write(data)
+            self.log_fp.flush()
+
+    def flush(self):
+        if self.stream:
+            try:
+                self.stream.flush()
+            except Exception:
+                pass
+        if self.log_fp:
+            self.log_fp.flush()
 
 # ==================== 1. 数据源配置 ====================
 # 去广告源：GOODBYEADS + anti-AD + AWAvenue
@@ -273,7 +302,14 @@ def build_ads():
     final_rules = sorted(f"+.{d}" for d in optimized)
     with open("ads.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(final_rules) + "\n")
-    print(f"[OK] 去广告规则提取并去重完成: {len(final_rules)} 条 (全部带 +. 通配) -> ads.txt")
+
+    # 同步输出 Shadowrocket / Surge 专用 DOMAIN-SET 格式（.example.com，极低 iOS 内存占用）
+    sr_ads_rules = sorted(f".{d}" for d in optimized)
+    with open("ads.list", "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Shadowrocket / Surge DOMAIN-SET (auto-generated)\n")
+        f.write("\n".join(sr_ads_rules) + "\n")
+
+    print(f"[OK] 去广告规则提取并去重完成: {len(final_rules)} 条 (全部带 +. 通配) -> ads.txt & ads.list")
 
 
 # ==================== 3. 生成 AI 分流规则 (ai.txt) ====================
@@ -399,9 +435,20 @@ def build_ai():
     if len(final_rules) < MIN_AI_COUNT:
         raise RuntimeError(f"AI 规则条目异常过少 ({len(final_rules)} < {MIN_AI_COUNT})，已中止写入防止覆盖旧规则！")
 
+    sorted_final = sorted(final_rules)
     with open("ai.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(sorted(final_rules)) + "\n")
-    print(f"[OK] AI 规则合并清洗完成: {len(final_rules)} 条 -> ai.txt")
+        f.write("\n".join(sorted_final) + "\n")
+
+    # 同步输出 Shadowrocket / Surge 专用 RULE-SET 格式（DOMAIN-SUFFIX / DOMAIN）
+    sr_ai_rules = [
+        f"DOMAIN-SUFFIX,{r[2:]}" if r.startswith("+.") else f"DOMAIN,{r}"
+        for r in sorted_final
+    ]
+    with open("ai.list", "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Shadowrocket / Surge RULE-SET (auto-generated)\n")
+        f.write("\n".join(sr_ai_rules) + "\n")
+
+    print(f"[OK] AI 规则合并清洗完成: {len(sorted_final)} 条 -> ai.txt & ai.list")
 
 
 # ==================== 4. 调用 Mihomo 编译为 .mrs ====================
@@ -424,7 +471,7 @@ def auto_push():
     if res.returncode != 0:
         raise RuntimeError("当前目录尚未关联 Git 仓库。")
 
-    subprocess.run(["git", "add", "ads.mrs", "ads.txt", "ai.mrs", "ai.txt", "README.md", "update_all.py"], cwd=cwd, check=True)
+    subprocess.run(["git", "add", "ads.mrs", "ads.txt", "ads.list", "ai.mrs", "ai.txt", "ai.list", "README.md", "update_all.py", ".gitignore"], cwd=cwd, check=True)
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd)
     if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", "chore: auto update rules"], cwd=cwd, check=True)
@@ -447,14 +494,18 @@ def auto_push():
 
 
 if __name__ == "__main__":
-    try:
-        build_ads()
-        build_ai()
-        print("\n[+] 正在编译为二进制 MRS 规则集...")
-        compile_mrs("ads.txt", "ads.mrs")
-        compile_mrs("ai.txt", "ai.mrs")
-        auto_push()
-        print("\n全部处理完毕！")
-    except Exception as e:
-        print(f"\n[ERROR] 执行失败: {e}", file=sys.stderr)
-        sys.exit(1)
+    with open(LOG_FILE, "w", encoding="utf-8", newline="\n") as log_fp:
+        sys.stdout = TeeLogger(sys.stdout, log_fp)
+        sys.stderr = TeeLogger(sys.stderr, log_fp)
+        print(f"=== Run started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} (Python {sys.version.split()[0]}) ===")
+        try:
+            build_ads()
+            build_ai()
+            print("\n[+] 正在编译为二进制 MRS 规则集...")
+            compile_mrs("ads.txt", "ads.mrs")
+            compile_mrs("ai.txt", "ai.mrs")
+            auto_push()
+            print("\n全部处理完毕！")
+        except Exception as e:
+            print(f"\n[ERROR] 执行失败: {e}", file=sys.stderr)
+            sys.exit(1)
