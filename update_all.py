@@ -494,9 +494,11 @@ def auto_push():
 
 
 if __name__ == "__main__":
+    orig_out, orig_err = sys.stdout, sys.stderr
+    exit_code = 0
     with open(LOG_FILE, "w", encoding="utf-8", newline="\n") as log_fp:
-        sys.stdout = TeeLogger(sys.stdout, log_fp)
-        sys.stderr = TeeLogger(sys.stderr, log_fp)
+        sys.stdout = TeeLogger(orig_out, log_fp)
+        sys.stderr = TeeLogger(orig_err, log_fp)
         print(f"=== Run started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} (Python {sys.version.split()[0]}) ===")
         try:
             build_ads()
@@ -508,4 +510,9 @@ if __name__ == "__main__":
             print("\n全部处理完毕！")
         except Exception as e:
             print(f"\n[ERROR] 执行失败: {e}", file=sys.stderr)
-            sys.exit(1)
+            exit_code = 1
+        finally:
+            sys.stdout = orig_out
+            sys.stderr = orig_err
+    if exit_code != 0:
+        sys.exit(exit_code)
