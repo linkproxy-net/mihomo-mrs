@@ -79,6 +79,11 @@ CUSTOM_AD_DOMAINS = {
 AD_WHITELIST = {
     "coocaatv.com",
     "baidustatic.com",
+    "epson.com",
+    "epson.com.cn",
+    "epson.net",
+    "epsonconnect.com",
+    "gongfudou.com",
     "featuregates.org",
     "statsigapi.net",
     "api.statsig.com",
