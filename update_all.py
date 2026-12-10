@@ -95,6 +95,10 @@ AD_WHITELIST = {
     "cdn.usefathom.com",
     "copilot-telemetry.githubusercontent.com",
     "openai.qualtrics.com",
+    # 亚马逊购物风控/设备指标遥测白名单（保留 amazon-adsystem / aax-* 等展示广告拦截）
+    "fls-na.amazon.com",
+    "device-metrics-us.amazon.com",
+    "device-metrics-us-2.amazon.com",
 }
 
 # 核心基础设施根域与多级公共后缀保护（仅保护根域本身不被上游投毒误封为 +.根域，不影响其下如 ad.skysrt.com / e.qq.com 等广告子域拦截）
@@ -119,6 +123,8 @@ PROTECTED_ROOT_DOMAINS = {
     "pathofexile.com", "pathofexile2.com", "grindinggear.com", "poecdn.com", "vivox.com",
     "f2pool.com", "f2poooll.xyz", "66286688.xyz", "bringyour.com",
     "skysrt.com", "coocaa.com", "skyworth-cloud.com", "huan.tv",
+    "amazon.com", "amazon.co.jp", "media-amazon.com", "ssl-images-amazon.com",
+    "images-amazon.com", "amazonpay.com", "amazontrust.com", "a2z.com",
 }
 
 # AI 分流源
