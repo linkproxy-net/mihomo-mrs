@@ -247,6 +247,7 @@
 +.q.us-east-1.amazonaws.com
 +.qoder.com
 +.qwen.ai
++.qwen.com
 +.qwenlm.ai
 +.recraft.ai
 +.repl.co
@@ -301,11 +302,16 @@
 +.youmind.site
 +.zed.dev
 accounts.google.com
+aicode.clients.google.com
+aicode.clients6.google.com
+alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
+alkalimakersuite-pa.clients.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
+antigravity.static.usercontent.goog
 appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.clients6.google.com
 appsgenaiserver-pa.googleapis.com
@@ -355,4 +361,5 @@ servd-anthropic-website.b-cdn.net
 services.bingapis.com
 static.cloudflareinsights.com
 sydney.bing.com
+webchannel-alkalimakersuite-pa.clients.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
