@@ -290,6 +290,7 @@
 +.turn.livekit.cloud
 +.typesafe.ai
 +.udio.com
++.undetectable.ai
 +.uuapi.io
 +.v0.app
 +.v0.dev
