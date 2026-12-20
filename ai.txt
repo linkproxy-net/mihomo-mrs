@@ -166,6 +166,7 @@
 +.kilo.codes
 +.kimi.ai
 +.kiro.dev
++.kling.ai
 +.klingai.com
 +.labs.google
 +.labs.google.com
