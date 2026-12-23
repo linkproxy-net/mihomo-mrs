@@ -51,77 +51,7 @@ class TeeLogger:
 
 
 # ==================== 1. 数据源配置 ====================
-# 去广告源：GOODBYEADS + anti-AD + AWAvenue
-AD_SOURCES = {
-    "GOODBYEADS": "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/dns.txt",
-    "anti-AD": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-domains.txt",
-    "AWAvenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
-}
-
-# 酷开/创维电视专属精准广告、推送与日志域名（不误伤账号/影视源/应用商店）
-CUSTOM_AD_DOMAINS = {
-    "hoisin.coocaatv.com",
-    "log.skysrt.com",
-    "push.skysrt.com",
-    "push.tc.skysrt.com",
-    "push.tvos.skysrt.com",
-    "active.tc.skysrt.com",
-    "webapp.skysrt.com",
-    "ad.skysrt.com",
-    "ad.coocaa.com",
-    "api.upgrade.skysrt.com",
-    "update01.skyworth-cloud.com",
-    "ads.huan.tv",
-    "adlink-api.huan.tv",
-}
-
-# 去广告白名单保护：剔除高危误杀根域（酷开/百度静态资源）及 AI 特性开关/风控关键域
-AD_WHITELIST = {
-    "coocaatv.com",
-    "baidustatic.com",
-    "epson.com",
-    "epson.com.cn",
-    "epson.net",
-    "epsonconnect.com",
-    "gongfudou.com",
-    "featuregates.org",
-    "statsigapi.net",
-    "api.statsig.com",
-    "sentry.io",
-    "segment.io",
-    "cloudflareinsights.com",
-    "static.cloudflareinsights.com",
-    "browser-intake-datadoghq.com",
-    "cdn.usefathom.com",
-    "copilot-telemetry.githubusercontent.com",
-    "openai.qualtrics.com",
-}
-
-# 核心基础设施根域与多级公共后缀保护（仅保护根域本身不被上游投毒误封为 +.根域，不影响其下如 ad.skysrt.com / e.qq.com 等广告子域拦截）
-PROTECTED_ROOT_DOMAINS = {
-    # 多级公共后缀防投毒
-    "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn",
-    "com.hk", "com.tw", "co.jp", "co.kr", "co.uk", "org.uk",
-    "eu.org", "js.org", "github.io", "pages.dev", "workers.dev", "vercel.app", "run.app",
-    "azureedge.net", "cloudfront.net", "akamaized.net", "akamaihd.net", "fastly.net",
-    # 规则分发自身防自锁死
-    "jsdelivr.net", "testingcf.jsdelivr.net", "github.com", "githubusercontent.com", "githubassets.com",
-    # 国内核心民生与平台根域
-    "qq.com", "wechat.com", "gtimg.com", "myqcloud.com",
-    "taobao.com", "tmall.com", "alicdn.com", "alipay.com", "aliyun.com", "aliyuncs.com",
-    "jd.com", "360buyimg.com", "bilibili.com", "hdslb.com", "bilivideo.com",
-    "baidu.com", "bdstatic.com", "douyin.com", "bytedance.com", "163.com", "126.net", "weibo.com",
-    # 系统/海外核心/游戏/矿池/电视业务主根域
-    "apple.com", "icloud.com", "mzstatic.com", "cdn-apple.com",
-    "microsoft.com", "live.com", "office.com", "windows.com", "windowsupdate.com", "bing.com", "msn.com",
-    "google.com", "gstatic.com", "googleapis.com", "googleusercontent.com", "youtube.com", "googlevideo.com", "ytimg.com",
-    "cloudflare.com", "steampowered.com", "steamcontent.com", "steamstatic.com", "steamserver.net", "steamcommunity.com",
-    "pathofexile.com", "pathofexile2.com", "grindinggear.com", "poecdn.com", "vivox.com",
-    "f2pool.com", "f2poooll.xyz", "66286688.xyz", "bringyour.com",
-    "skysrt.com", "coocaa.com", "skyworth-cloud.com", "huan.tv",
-}
-
-# AI 分流源
+# AI 分流源（去广告已迁至路由器 AdGuard Home，本脚本仅维护 AI 分流规则）
 V2FLY_BASE_URL = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
 VPSDANCE_URL = "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml"
 
@@ -198,7 +128,6 @@ AI_BLACKLIST = {
     "sillylittleguy.org",
 }
 
-MIN_ADS_COUNT = 100000
 MIN_AI_COUNT = 250
 
 
@@ -245,25 +174,12 @@ def is_ip(addr):
         return False
 
 
-def clean_ad_domain(d):
-    d = d.split('#')[0].split('!')[0].split('@')[0].strip().lower()
-    d = d.replace("'", "").replace('"', "").rstrip('.')
-    for prefix in ('+.', '*.', '.'):
-        if d.startswith(prefix):
-            d = d[len(prefix):]
-    if not d or is_ip(d):
-        return None
-    if not VALID_DOMAIN_RE.match(d):
-        return None
-    return d
-
-
 def is_domain_or_sub(domain, rule_set):
     parts = domain.split('.')
     return any('.'.join(parts[i:]) in rule_set for i in range(len(parts)))
 
 
-# ==================== 2. 生成 AI 分流规则（先行构建以自动交叉保护广告白名单） ====================
+# ==================== 2. 生成 AI 分流规则 ====================
 ai_domains = set()
 ai_exact_domains = set()
 
@@ -407,104 +323,10 @@ def stage_ai():
         f.write("# Shadowrocket / Surge RULE-SET (auto-generated)\n")
         f.write("\n".join(sr_ai_rules) + "\n")
 
-    all_ai_bare = {r[2:] if r.startswith("+.") else r for r in sorted_final if "." in (r[2:] if r.startswith("+.") else r)}
     print(f"[OK] AI 规则合并清洗完成: {len(sorted_final)} 条 -> 暂存 ai.txt.tmp & ai.list.tmp")
-    return all_ai_bare
 
 
-# ==================== 3. 生成去广告规则 ====================
-def stage_ads(ai_protected_domains):
-    print("\n[+] 开始处理去广告规则 (GOODBYEADS + anti-AD + AWAvenue + 酷开专属)...")
-    domains = set()
-    abp_exceptions = set()
-
-    # 1. GOODBYEADS (ABP 格式)
-    print(" -> 抓取 GOODBYEADS...")
-    c1 = fetch(AD_SOURCES["GOODBYEADS"])
-    if not c1:
-        raise RuntimeError("去广告核心源 GOODBYEADS 拉取失败，已中止防止残缺覆盖！")
-    pat = re.compile(r"^\|\|([a-zA-Z0-9_\-\.\*]+)\^")
-    pat_exc = re.compile(r"^@@\|\|([a-zA-Z0-9_\-\.\*]+)\^")
-    for line in c1.splitlines():
-        line = line.strip()
-        if not line or line.startswith(('!', '[', '#')):
-            continue
-        if line.startswith('@@'):
-            me = pat_exc.match(line)
-            if me:
-                cd = clean_ad_domain(me.group(1))
-                if cd:
-                    abp_exceptions.add(cd)
-            continue
-        m = pat.match(line)
-        if m:
-            cd = clean_ad_domain(m.group(1))
-            if cd:
-                domains.add(cd)
-
-    # 2. anti-AD (纯域名列表)
-    print(" -> 抓取 anti-AD...")
-    c2 = fetch(AD_SOURCES["anti-AD"])
-    if not c2:
-        raise RuntimeError("去广告核心源 anti-AD 拉取失败，已中止防止残缺覆盖！")
-    for line in c2.splitlines():
-        line = line.strip()
-        if not line or line.startswith('#'):
-            continue
-        cd = clean_ad_domain(line)
-        if cd:
-            domains.add(cd)
-
-    # 3. AWAvenue (Clash 列表)
-    print(" -> 抓取 AWAvenue...")
-    c3 = fetch(AD_SOURCES["AWAvenue"])
-    if not c3:
-        raise RuntimeError("去广告核心源 AWAvenue 拉取失败，已中止防止残缺覆盖！")
-    for line in c3.splitlines():
-        line = line.strip()
-        if line.startswith('- '):
-            cd = clean_ad_domain(line[2:])
-            if cd:
-                domains.add(cd)
-
-    # 4. 注入酷开/创维电视专属精准广告域
-    domains.update(CUSTOM_AD_DOMAINS)
-
-    # 5. 剔除白名单、AI 全量域、ABP 例外域及核心基础设施/公共后缀根域（及其父域防通配误杀）
-    whitelist = AD_WHITELIST | abp_exceptions | ai_protected_domains | PROTECTED_ROOT_DOMAINS
-    whitelist_parents = set()
-    for w in whitelist:
-        parts = w.split('.')
-        for i in range(len(parts) - 1):
-            whitelist_parents.add('.'.join(parts[i:]))
-    domains -= whitelist
-    domains -= whitelist_parents
-
-    # 6. 上下级父子去重，并统一加上 +. 实现 Mihomo 子域名通配
-    sorted_d = sorted(domains, key=lambda x: len(x.split('.')))
-    optimized = set()
-    for d in sorted_d:
-        parts = d.split('.')
-        if not any('.'.join(parts[i:]) in optimized for i in range(1, len(parts))):
-            optimized.add(d)
-
-    if len(optimized) < MIN_ADS_COUNT:
-        raise RuntimeError(f"去广告规则条目异常过少 ({len(optimized)} < {MIN_ADS_COUNT})，已中止写入防止覆盖旧规则！")
-
-    final_rules = sorted(f"+.{d}" for d in optimized)
-    with open("ads.txt.tmp", "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(final_rules) + "\n")
-
-    # 同步输出 Shadowrocket / Surge 专用 DOMAIN-SET 格式（.example.com，严格无中缀/后缀 *，极低 iOS 内存占用）
-    sr_ads_rules = sorted(f".{d}" for d in optimized)
-    with open("ads.list.tmp", "w", encoding="utf-8", newline="\n") as f:
-        f.write("# Shadowrocket / Surge DOMAIN-SET (auto-generated)\n")
-        f.write("\n".join(sr_ads_rules) + "\n")
-
-    print(f"[OK] 去广告规则提取并去重完成: {len(final_rules)} 条 (全部带 +. 通配且已过白名单/根域保护) -> 暂存 ads.txt.tmp & ads.list.tmp")
-
-
-# ==================== 4. 调用 Mihomo 编译为 .mrs 并原子替换 ====================
+# ==================== 3. 调用 Mihomo 编译为 .mrs 并原子替换 ====================
 def compile_mrs_staged(txt_tmp, mrs_tmp):
     mihomo_bin = "mihomo.exe" if os.name == 'nt' else "mihomo"
     if not os.path.exists(mihomo_bin):
@@ -535,7 +357,7 @@ def cleanup_temp_files(targets):
 
 
 def purge_jsdelivr_cache():
-    files = ["ads.mrs", "ai.mrs", "ads.list", "ai.list"]
+    files = ["ai.mrs", "ai.list"]
     print("[+] 正在刷新 jsDelivr CDN 边缘缓存...")
     for fname in files:
         url = f"https://purge.jsdelivr.net/gh/LinkProxy-net/mihomo-mrs@main/{fname}"
@@ -548,7 +370,7 @@ def purge_jsdelivr_cache():
             print(f" -> [WARN] 缓存刷新跳过 ({fname}): {e}")
 
 
-# ==================== 5. 自动提交并推送到 Git ====================
+# ==================== 4. 自动提交并推送到 Git ====================
 def auto_push():
     cwd = os.path.dirname(os.path.abspath(__file__))
     print("\n[+] 正在检查变动并同步推送到 Git 远程仓库...")
@@ -557,13 +379,13 @@ def auto_push():
         raise RuntimeError("当前目录尚未关联 Git 仓库。")
 
     subprocess.run(
-        ["git", "add", "ads.mrs", "ads.txt", "ads.list", "ai.mrs", "ai.txt", "ai.list", "README.md", "update_all.py", ".gitignore"],
+        ["git", "add", "ai.mrs", "ai.txt", "ai.list", "README.md", "update_all.py", ".gitignore"],
         cwd=cwd,
         check=True,
     )
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd)
     if diff.returncode != 0:
-        subprocess.run(["git", "commit", "-m", "chore: auto update rules"], cwd=cwd, check=True)
+        subprocess.run(["git", "commit", "-m", "chore: auto update ai rules"], cwd=cwd, check=True)
     else:
         print("[INFO] 本次规则文件无新变动，继续检查是否有未推送的历史提交...")
 
@@ -584,7 +406,7 @@ def auto_push():
 
 
 if __name__ == "__main__":
-    staged_targets = ["ai.txt", "ai.list", "ads.txt", "ads.list", "ai.mrs", "ads.mrs"]
+    staged_targets = ["ai.txt", "ai.list", "ai.mrs"]
     orig_out, orig_err = sys.stdout, sys.stderr
     exit_code = 0
     with open(LOG_FILE, "w", encoding="utf-8", newline="\n") as log_fp:
@@ -593,11 +415,9 @@ if __name__ == "__main__":
         print(f"=== Run started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} (Python {sys.version.split()[0]}) ===")
         try:
             cleanup_temp_files(staged_targets)
-            ai_bare = stage_ai()
-            stage_ads(ai_bare)
+            stage_ai()
             print("\n[+] 正在编译为二进制 MRS 规则集...")
             compile_mrs_staged("ai.txt.tmp", "ai.mrs.tmp")
-            compile_mrs_staged("ads.txt.tmp", "ads.mrs.tmp")
             commit_staged_files(staged_targets)
             auto_push()
             print("\n全部处理完毕！")

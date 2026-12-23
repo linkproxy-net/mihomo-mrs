@@ -1,29 +1,14 @@
 # Mihomo Ruleset (MRS)
 
-用于在 **Mihomo (Clash.Meta)** 与 **Shadowrocket / Surge** 中统一维护二进制规则集 (`.mrs`)、明文规则列表 (`.txt`) 及 iOS 分流列表 (`.list`)，供路由器与移动端共享同一套每日自动构建的广告拦截与 AI 专用规则。
+用于在 **Mihomo (Clash.Meta)** 与 **Shadowrocket / Surge** 中统一维护 AI 专用二进制规则集 (`ai.mrs`)、明文规则列表 (`ai.txt`) 及 iOS 分流列表 (`ai.list`)，每日自动构建并同步。
+
+> 去广告规则已迁移至路由器 AdGuard Home 原生订阅维护，本仓库不再生成 `ads.*`。
 
 ---
 
 ## 路由列表构建与数据源
 
-### 1. 广告拦截 (`ads.mrs` / `ads.txt`)
-
-主要用于屏蔽常见广告域名、开屏广告、追踪统计与第三方广告 SDK。
-
-* **上游数据源**：
-1. [GOODBYEADS](https://github.com/8680/GOODBYEADS) (`data/rules/dns.txt`)
-2. [anti-AD](https://github.com/privacy-protection-tools/anti-AD) (`anti-ad-domains.txt`)
-3. [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) (`AWAvenue-Ads-Rule-Clash.yaml`)
-
-
-* **构建过滤原则**：
-* 剔除浏览器 ABP 规则语法行、注释、空行及纯 IP（视构建目标而定，通常纯域名规则集保留域名条目）。
-
-
-
----
-
-### 2. AI 专用分流 (`ai.mrs` / `ai.txt`)
+### AI 专用分流 (`ai.mrs` / `ai.txt` / `ai.list`)
 
 用于将主流大模型、代码助手及 AI 推理接口统一导向指定代理策略组，避免地区限制或延迟波动。
 
@@ -59,28 +44,18 @@
 
 ```yaml
 rule-providers:
-  ads:
-    type: http
-    behavior: domain
-    format: mrs
-    path: ./ruleset/ads.mrs
-    url: "https://raw.githubusercontent.com/linkproxy-net/mihomo-mrs/main/ads.mrs"
-    interval: 86400
-
   ai:
     type: http
     behavior: domain
     format: mrs
     path: ./ruleset/ai.mrs
-    url: "https://raw.githubusercontent.com/linkproxy-net/mihomo-mrs/main/ai.mrs"
+    url: "https://testingcf.jsdelivr.net/gh/LinkProxy-net/mihomo-mrs@main/ai.mrs"
     interval: 86400
 
 rules:
-  - RULE-SET,ads,REJECT
-  - RULE-SET,ai,AI 专用
+  - RULE-SET,ai,AI 平台
   # 其他分流规则...
-  - MATCH,最终出口
-
+  - MATCH,漏网之鱼
 ```
 
 > **提示**：如果你在本地用 `mihomo convert-ruleset domain text/yaml input.txt output.mrs` 生成 `.mrs` 文件，请确保源文件为纯 UTF-8 编码，且每条规则格式符合 `behavior: domain` 规范（如 `+.example.com` 或 `example.com`）。
