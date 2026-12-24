@@ -4,6 +4,7 @@
 +.ai.azure.com
 +.ai.cloudflare.com
 +.ai.com
++.ai.dev
 +.ai.google
 +.ai.google.dev
 +.ai.studio
@@ -388,6 +389,8 @@ aisandbox-pa-webchannel.clients6.google.com
 alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients.google.com
+alkalimakersuiteapplets.pa.clients.google.com
+alkalimakersuiteapplets.pa.clients6.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
