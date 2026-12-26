@@ -8,8 +8,6 @@
 +.ai.google
 +.ai.google.dev
 +.ai.studio
-+.aicode.googleapis.com
-+.aida.googleapis.com
 +.aihubmix.com
 +.aisandbox-pa.googleapis.com
 +.aistudio.google.com
@@ -148,7 +146,6 @@
 +.flowmusic.app
 +.g.ai
 +.gamma.app
-+.geller-pa.googleapis.com
 +.gemini.google
 +.gemini.google.com
 +.gemini.gstatic.com
@@ -199,7 +196,6 @@
 +.krea.ai
 +.labs.google
 +.labs.google.com
-+.labstailwind.pa.googleapis.com
 +.langchain.com
 +.launchdarkly.com
 +.lcicat.org
@@ -309,7 +305,6 @@
 +.replit.com
 +.replit.dev
 +.riffusion.com
-+.robinfrontend-pa.googleapis.com
 +.runway.com
 +.runwayml.com
 +.seaart.ai
@@ -384,6 +379,8 @@ accounts.google.com
 ai-gateway.vercel.sh
 aicode.clients.google.com
 aicode.clients6.google.com
+aicode.googleapis.com
+aida.googleapis.com
 aigc.s3.amazonaws.com
 aisandbox-pa-webchannel.clients6.google.com
 alkalicore-pa.clients.google.com
@@ -440,6 +437,7 @@ frontend-apps-multi-region.workos.com
 frontier-sg.capcut.com
 gateway.bingviz.microsoft.net
 gateway.bingviz.microsoftapp.net
+geller-pa.googleapis.com
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
 http-intake.logs.us5.datadoghq.com
@@ -450,6 +448,7 @@ img-1336283408.cos.accelerate.myqcloud.com
 in.appcenter.ms
 integrate.api.nvidia.com
 kieai.redpandaai.co
+labstailwind.pa.googleapis.com
 myaccount.google.com
 northamerica-northeast1-texttospeech.googleapis.com
 notebooklm-pa.googleapis.com
@@ -479,6 +478,7 @@ production-copilot-host-westus.webpubsub.azure.com
 production-copilot-host-westus3.webpubsub.azure.com
 production-copilot-host.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
+robinfrontend-pa.googleapis.com
 rum.browser-intake-datadoghq.com
 runway-static-assets.s3.amazonaws.com
 servd-anthropic-website.b-cdn.net
