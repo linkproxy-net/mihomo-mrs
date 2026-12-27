@@ -156,6 +156,7 @@ DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genspark.ai
+DOMAIN-SUFFIX,getpickle.ai
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grazie.ai
@@ -284,6 +285,8 @@ DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,perplexity.com
 DOMAIN-SUFFIX,phind.com
 DOMAIN-SUFFIX,pi.ai
+DOMAIN-SUFFIX,pickle.com
+DOMAIN-SUFFIX,picklemem.com
 DOMAIN-SUFFIX,pika.art
 DOMAIN-SUFFIX,pixverse.ai
 DOMAIN-SUFFIX,plannotator.ai
@@ -338,6 +341,7 @@ DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stytch.com
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,synthesia.io
@@ -487,6 +491,7 @@ DOMAIN,p16-seeyou-sg.ibyteimg.com
 DOMAIN,p19-dreamina-sign-sg.ibyteimg.com
 DOMAIN,pay.google.com
 DOMAIN,payments.google.com
+DOMAIN,pickle-u5w3ao7e.livekit.cloud
 DOMAIN,play.google.com
 DOMAIN,policies.google.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com

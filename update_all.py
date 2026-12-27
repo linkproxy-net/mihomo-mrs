@@ -97,9 +97,13 @@ CUSTOM_AI_SUFFIX_DOMAINS = {
     "sso-portal.us-west-2.amazonaws.com",
     "sso-portal.eu-central-1.amazonaws.com",
     "uuapi.io",
-    # 其他海外 AI 补齐
+    # 其他海外 AI 补齐（含 Pickle 全家桶与认证）
     "klingai.com",
     "hailuoai.video",
+    "pickle.com",
+    "picklemem.com",
+    "getpickle.ai",
+    "stytch.com",
 }
 
 # 自定义 AI 精确域（无通配）：谷歌账号认证/付款/地区条款 + Kiro/AWS 认证与身份接口（防跨区跳 IP）
@@ -131,6 +135,9 @@ CUSTOM_AI_EXACT_DOMAINS = {
     "sts.us-west-2.amazonaws.com",
     "iam.amazonaws.com",
     "amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com",
+    # Pickle 实时音视频 LiveKit 通道
+    "pickle-u5w3ao7e.livekit.cloud",
+    "pickle-u5w3ao7e.turn.livekit.cloud",
 }
 
 # AI 剔除脏域名：避免把国内必应/Office、字节静态 CDN、GCP 存储、CF API 等非 AI 流量劫去美国

@@ -155,6 +155,7 @@
 +.generativeai.google
 +.generativelanguage.googleapis.com
 +.genspark.ai
++.getpickle.ai
 +.githubcopilot.com
 +.grammarly.com
 +.grazie.ai
@@ -283,6 +284,8 @@
 +.perplexity.com
 +.phind.com
 +.pi.ai
++.pickle.com
++.picklemem.com
 +.pika.art
 +.pixverse.ai
 +.plannotator.ai
@@ -337,6 +340,7 @@
 +.statsigapi.net
 +.stitch.withgoogle.com
 +.stripe.com
++.stytch.com
 +.suno.ai
 +.suno.com
 +.synthesia.io
@@ -486,6 +490,7 @@ p16-seeyou-sg.ibyteimg.com
 p19-dreamina-sign-sg.ibyteimg.com
 pay.google.com
 payments.google.com
+pickle-u5w3ao7e.livekit.cloud
 play.google.com
 policies.google.com
 ppl-ai-file-upload.s3.amazonaws.com
