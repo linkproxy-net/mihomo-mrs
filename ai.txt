@@ -14,6 +14,7 @@
 +.aiva.ai
 +.algolia.net
 +.alkalimakersuite-pa.clients6.google.com
++.amazoncognito.com
 +.amazonwebservices.com
 +.ampcode.com
 +.ampworkers.com
@@ -39,6 +40,7 @@
 +.aws.dev
 +.awsapps.com
 +.awsstatic.com
++.awswaf.com
 +.bard.google.com
 +.beatoven.ai
 +.bfl.ai
@@ -167,6 +169,7 @@
 +.hailuoai.video
 +.happyhorse.com
 +.happywan.com
++.harmony.a2z.com
 +.heygen.ai
 +.heygen.com
 +.hf.co
@@ -322,7 +325,13 @@
 +.speechify.ai
 +.speechify.com
 +.spicywriter.com
++.sso-portal.eu-central-1.amazonaws.com
++.sso-portal.us-east-1.amazonaws.com
++.sso-portal.us-west-2.amazonaws.com
 +.sso.amazonaws.com
++.sso.eu-central-1.amazonaws.com
++.sso.us-east-1.amazonaws.com
++.sso.us-west-2.amazonaws.com
 +.stability.ai
 +.stableaudio.com
 +.statsigapi.net
@@ -388,6 +397,7 @@ alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients.google.com
 alkalimakersuiteapplets.pa.clients.google.com
 alkalimakersuiteapplets.pa.clients6.google.com
+amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
@@ -415,8 +425,14 @@ cdn.workos.com
 clawhub.com
 client-telemetry.us-east-1.amazonaws.com
 cloudcode-pa.googleapis.com
+codewhisperer.eu-central-1.amazonaws.com
 codewhisperer.us-east-1.amazonaws.com
+cognito-identity-fips.us-east-1.amazonaws.com
+cognito-identity-fips.us-west-2.amazonaws.com
 cognito-identity.us-east-1.amazonaws.com
+cognito-idp.eu-central-1.amazonaws.com
+cognito-idp.us-east-1.amazonaws.com
+cognito-idp.us-west-2.amazonaws.com
 commerce-api-sg.capcut.com
 content-texttospeech.googleapis.com
 content-texttospeech.mtls.googleapis.com
@@ -441,6 +457,7 @@ geller-pa.googleapis.com
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
 http-intake.logs.us5.datadoghq.com
+iam.amazonaws.com
 idetoolkits-hostedfiles.amazonaws.com
 images.higgs.ai
 images.workoscdn.com
@@ -454,6 +471,9 @@ northamerica-northeast1-texttospeech.googleapis.com
 notebooklm-pa.googleapis.com
 notebooklm.googleapis.com
 oauth2.googleapis.com
+oidc.eu-central-1.amazonaws.com
+oidc.us-east-1.amazonaws.com
+oidc.us-west-2.amazonaws.com
 one.google.com
 openai-api.arkoselabs.com
 openai.qualtrics.com
@@ -488,9 +508,15 @@ sf16-web-login-neutral.capcutstatic.com
 sf16-web-tos-buz.capcutstatic.com
 speech.azure.us
 speech.microsoft.com
+sso-oidc.eu-central-1.amazonaws.com
+sso-oidc.us-east-1.amazonaws.com
+sso-oidc.us-west-2.amazonaws.com
 static-oiioii-sg.hogiai.cn
 static.aiquickdraw.com
 static.cloudflareinsights.com
+sts.amazonaws.com
+sts.us-east-1.amazonaws.com
+sts.us-west-2.amazonaws.com
 sydney.bing.com
 tempfile.aiquickdraw.com
 tempfile.redpandaai.co

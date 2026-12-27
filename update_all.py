@@ -82,18 +82,27 @@ CUSTOM_AI_SUFFIX_DOMAINS = {
     "mariner.google",
     # Meta（按需保留整域锁美国）
     "meta.com",
-    # AWS / Bedrock 控制台与相关（不含过宽的 amazonaws.com，避免误伤亚服游戏）
+    # AWS / Kiro / Bedrock 控制台与认证域（不含过宽的 amazonaws.com 与零售 amazon.com，避免误伤亚服游戏与美亚日亚）
     "aws",
     "aws.amazon.com",
     "amazonwebservices.com",
     "aws.a2z.com",
+    "harmony.a2z.com",
+    "awswaf.com",
+    "amazoncognito.com",
+    "sso.us-east-1.amazonaws.com",
+    "sso.us-west-2.amazonaws.com",
+    "sso.eu-central-1.amazonaws.com",
+    "sso-portal.us-east-1.amazonaws.com",
+    "sso-portal.us-west-2.amazonaws.com",
+    "sso-portal.eu-central-1.amazonaws.com",
     "uuapi.io",
     # 其他海外 AI 补齐
     "klingai.com",
     "hailuoai.video",
 }
 
-# 自定义 AI 精确域（无通配）：谷歌账号认证/付款/地区条款（防跨区跳 IP）
+# 自定义 AI 精确域（无通配）：谷歌账号认证/付款/地区条款 + Kiro/AWS 认证与身份接口（防跨区跳 IP）
 CUSTOM_AI_EXACT_DOMAINS = {
     "accounts.google.com",
     "oauth2.googleapis.com",
@@ -104,6 +113,24 @@ CUSTOM_AI_EXACT_DOMAINS = {
     "one.google.com",
     "play.google.com",
     "autopush-cloudcode-pa.googleapis.com",
+    # Kiro / AWS Builder ID / SSO OIDC / Cognito / STS / IAM / Captcha
+    "oidc.us-east-1.amazonaws.com",
+    "oidc.us-west-2.amazonaws.com",
+    "oidc.eu-central-1.amazonaws.com",
+    "sso-oidc.us-east-1.amazonaws.com",
+    "sso-oidc.us-west-2.amazonaws.com",
+    "sso-oidc.eu-central-1.amazonaws.com",
+    "codewhisperer.eu-central-1.amazonaws.com",
+    "cognito-idp.us-east-1.amazonaws.com",
+    "cognito-idp.us-west-2.amazonaws.com",
+    "cognito-idp.eu-central-1.amazonaws.com",
+    "cognito-identity-fips.us-east-1.amazonaws.com",
+    "cognito-identity-fips.us-west-2.amazonaws.com",
+    "sts.amazonaws.com",
+    "sts.us-east-1.amazonaws.com",
+    "sts.us-west-2.amazonaws.com",
+    "iam.amazonaws.com",
+    "amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com",
 }
 
 # AI 剔除脏域名：避免把国内必应/Office、字节静态 CDN、GCP 存储、CF API 等非 AI 流量劫去美国

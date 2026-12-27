@@ -15,6 +15,7 @@ DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,aiva.ai
 DOMAIN-SUFFIX,algolia.net
 DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,amazoncognito.com
 DOMAIN-SUFFIX,amazonwebservices.com
 DOMAIN-SUFFIX,ampcode.com
 DOMAIN-SUFFIX,ampworkers.com
@@ -40,6 +41,7 @@ DOMAIN-SUFFIX,aws.amazon.com
 DOMAIN-SUFFIX,aws.dev
 DOMAIN-SUFFIX,awsapps.com
 DOMAIN-SUFFIX,awsstatic.com
+DOMAIN-SUFFIX,awswaf.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,beatoven.ai
 DOMAIN-SUFFIX,bfl.ai
@@ -168,6 +170,7 @@ DOMAIN-SUFFIX,h2o.ai
 DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,happyhorse.com
 DOMAIN-SUFFIX,happywan.com
+DOMAIN-SUFFIX,harmony.a2z.com
 DOMAIN-SUFFIX,heygen.ai
 DOMAIN-SUFFIX,heygen.com
 DOMAIN-SUFFIX,hf.co
@@ -323,7 +326,13 @@ DOMAIN-SUFFIX,sourcegraph.com
 DOMAIN-SUFFIX,speechify.ai
 DOMAIN-SUFFIX,speechify.com
 DOMAIN-SUFFIX,spicywriter.com
+DOMAIN-SUFFIX,sso-portal.eu-central-1.amazonaws.com
+DOMAIN-SUFFIX,sso-portal.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,sso-portal.us-west-2.amazonaws.com
 DOMAIN-SUFFIX,sso.amazonaws.com
+DOMAIN-SUFFIX,sso.eu-central-1.amazonaws.com
+DOMAIN-SUFFIX,sso.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,sso.us-west-2.amazonaws.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,statsigapi.net
@@ -389,6 +398,7 @@ DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuiteapplets.pa.clients.google.com
 DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
+DOMAIN,amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,antigravity-pa.googleapis.com
@@ -416,8 +426,14 @@ DOMAIN,cdn.workos.com
 DOMAIN,clawhub.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,codewhisperer.eu-central-1.amazonaws.com
 DOMAIN,codewhisperer.us-east-1.amazonaws.com
+DOMAIN,cognito-identity-fips.us-east-1.amazonaws.com
+DOMAIN,cognito-identity-fips.us-west-2.amazonaws.com
 DOMAIN,cognito-identity.us-east-1.amazonaws.com
+DOMAIN,cognito-idp.eu-central-1.amazonaws.com
+DOMAIN,cognito-idp.us-east-1.amazonaws.com
+DOMAIN,cognito-idp.us-west-2.amazonaws.com
 DOMAIN,commerce-api-sg.capcut.com
 DOMAIN,content-texttospeech.googleapis.com
 DOMAIN,content-texttospeech.mtls.googleapis.com
@@ -442,6 +458,7 @@ DOMAIN,geller-pa.googleapis.com
 DOMAIN,geminiweb-pa.clients.google.com
 DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,iam.amazonaws.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,images.higgs.ai
 DOMAIN,images.workoscdn.com
@@ -455,6 +472,9 @@ DOMAIN,northamerica-northeast1-texttospeech.googleapis.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,oauth2.googleapis.com
+DOMAIN,oidc.eu-central-1.amazonaws.com
+DOMAIN,oidc.us-east-1.amazonaws.com
+DOMAIN,oidc.us-west-2.amazonaws.com
 DOMAIN,one.google.com
 DOMAIN,openai-api.arkoselabs.com
 DOMAIN,openai.qualtrics.com
@@ -489,9 +509,15 @@ DOMAIN,sf16-web-login-neutral.capcutstatic.com
 DOMAIN,sf16-web-tos-buz.capcutstatic.com
 DOMAIN,speech.azure.us
 DOMAIN,speech.microsoft.com
+DOMAIN,sso-oidc.eu-central-1.amazonaws.com
+DOMAIN,sso-oidc.us-east-1.amazonaws.com
+DOMAIN,sso-oidc.us-west-2.amazonaws.com
 DOMAIN,static-oiioii-sg.hogiai.cn
 DOMAIN,static.aiquickdraw.com
 DOMAIN,static.cloudflareinsights.com
+DOMAIN,sts.amazonaws.com
+DOMAIN,sts.us-east-1.amazonaws.com
+DOMAIN,sts.us-west-2.amazonaws.com
 DOMAIN,sydney.bing.com
 DOMAIN,tempfile.aiquickdraw.com
 DOMAIN,tempfile.redpandaai.co
