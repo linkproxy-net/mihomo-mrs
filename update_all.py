@@ -387,7 +387,7 @@ def purge_jsdelivr_cache():
     files = ["ai.mrs", "ai.list"]
     print("[+] 正在刷新 jsDelivr CDN 边缘缓存...")
     for fname in files:
-        url = f"https://purge.jsdelivr.net/gh/LinkProxy-net/mihomo-mrs@main/{fname}"
+        url = f"https://purge.jsdelivr.net/gh/linkproxy-net/mihomo-mrs@main/{fname}"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=10) as resp:
