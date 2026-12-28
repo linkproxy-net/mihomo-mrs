@@ -338,6 +338,7 @@
 +.stability.ai
 +.stableaudio.com
 +.statsigapi.net
++.stitch.google.com
 +.stitch.withgoogle.com
 +.stripe.com
 +.stytch.com
@@ -519,6 +520,7 @@ sso-oidc.us-west-2.amazonaws.com
 static-oiioii-sg.hogiai.cn
 static.aiquickdraw.com
 static.cloudflareinsights.com
+stitch.googleapis.com
 sts.amazonaws.com
 sts.us-east-1.amazonaws.com
 sts.us-west-2.amazonaws.com

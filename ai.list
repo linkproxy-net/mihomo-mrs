@@ -339,6 +339,7 @@ DOMAIN-SUFFIX,sso.us-west-2.amazonaws.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stytch.com
@@ -520,6 +521,7 @@ DOMAIN,sso-oidc.us-west-2.amazonaws.com
 DOMAIN,static-oiioii-sg.hogiai.cn
 DOMAIN,static.aiquickdraw.com
 DOMAIN,static.cloudflareinsights.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,sts.amazonaws.com
 DOMAIN,sts.us-east-1.amazonaws.com
 DOMAIN,sts.us-west-2.amazonaws.com
