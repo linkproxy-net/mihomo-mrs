@@ -158,6 +158,7 @@ DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,getpickle.ai
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
@@ -406,6 +407,7 @@ DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
 DOMAIN,amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
@@ -470,8 +472,10 @@ DOMAIN,images.workoscdn.com
 DOMAIN,img-1336283408.cos.accelerate.myqcloud.com
 DOMAIN,in.appcenter.ms
 DOMAIN,integrate.api.nvidia.com
+DOMAIN,jetski-webchannel.googleapis.com
 DOMAIN,kieai.redpandaai.co
 DOMAIN,labstailwind.pa.googleapis.com
+DOMAIN,lh3.googleusercontent.com
 DOMAIN,myaccount.google.com
 DOMAIN,northamerica-northeast1-texttospeech.googleapis.com
 DOMAIN,notebooklm-pa.googleapis.com

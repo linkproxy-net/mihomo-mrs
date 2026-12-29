@@ -157,6 +157,7 @@
 +.genspark.ai
 +.getpickle.ai
 +.githubcopilot.com
++.google.ai
 +.grammarly.com
 +.grazie.ai
 +.grazie.aws.intellij.net
@@ -405,6 +406,7 @@ alkalimakersuiteapplets.pa.clients6.google.com
 amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
+antigravity-cli-auto-updater-974169037036.us-central1.run.app
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
 antigravity.static.usercontent.goog
@@ -469,8 +471,10 @@ images.workoscdn.com
 img-1336283408.cos.accelerate.myqcloud.com
 in.appcenter.ms
 integrate.api.nvidia.com
+jetski-webchannel.googleapis.com
 kieai.redpandaai.co
 labstailwind.pa.googleapis.com
+lh3.googleusercontent.com
 myaccount.google.com
 northamerica-northeast1-texttospeech.googleapis.com
 notebooklm-pa.googleapis.com
